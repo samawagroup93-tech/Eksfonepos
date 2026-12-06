@@ -1,0 +1,23 @@
+{
+  "routes": [
+    {
+      "src": "^/$",
+      "dest": "/katalog.html"
+    },
+    {
+      "src": "^/kasir/?$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/invoice/?$",
+      "dest": "/invoice.html"
+    },
+    {
+      "src": "^/katalog-pdf/?$",
+      "dest": "/katalog-pdf.html"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
