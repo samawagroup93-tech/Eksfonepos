@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#FAFAFB" />
+<title>Eksfone - Katalog HP dan aksesoris</title>
+<meta name="description" content="Katalog HP dan aksesoris Eksfone dengan stok dan harga terbaru. Pesan langsung lewat WhatsApp." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Eksfone" />
+<meta property="og:title" content="Eksfone - Katalog HP dan aksesoris" />
+<meta property="og:description" content="Cek stok dan harga terbaru, lalu pesan lewat WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFB;
+    --surface: #FFFFFF;
+    --surface2: #F6F3FD;
+    --border: #E8E2F9;
+    --text: #1E1B2E;
+    --muted: #6F6A8A;
+    --accent: #7C4DFF;
+    --accent-ink: #5B34D6;
+    --accent-soft: rgba(124, 77, 255, 0.12);
+    --live: #2ED573;
+    --ready: #0B7A47;
+    --wa: #25D366;
+    --wa-ink: #0F7B41;
+    --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --gutter: 16px;
+    --top-h: 0px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.5 var(--font-ui); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  img { display: block; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; border: 2px solid var(--accent); border-radius: 12px; font-weight: 600; }
+  .skip:focus { top: 8px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px;
+    border-radius: 14px; border: 1px solid transparent; font-weight: 600; font-size: 0.9375rem; cursor: pointer; white-space: nowrap;
+  }
+  .btn svg { flex: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #6D3DF2; }
+  .btn-wa { background: var(--wa-ink); color: #fff; }
+  .btn-line { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-line:hover { border-color: var(--accent); }
+  .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; flex: none; }
+  .icon-btn:hover { background: var(--surface2); }
+
+  /* ---------- Header ---------- */
+  .top { background: rgba(250, 250, 251, 0.88); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); z-index: 30; }
+  .top-in { max-width: 1240px; margin: 0 auto; padding: 12px var(--gutter) 8px; display: grid; align-items: center; gap: 10px 12px; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand cart" "search search"; }
+  .brand { grid-area: brand; display: inline-flex; align-items: center; gap: 10px; min-width: 0; justify-self: start; }
+  .logo-box { width: 42px; height: 42px; flex: none; border-radius: 14px; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; }
+  .logo-box img { width: 24px; height: 24px; object-fit: contain; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-txt strong { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--muted); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+  .live.off i { background: #FF5C7A; }
+  .search { grid-area: search; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px 0 16px; background: #fff; border: 1px solid var(--border); border-radius: 999px; }
+  .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search input::placeholder { color: var(--muted); }
+  .clear { border: 0; background: transparent; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--muted); display: none; place-items: center; }
+  .clear.show { display: grid; }
+  .cart-btn { grid-area: cart; position: relative; width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; cursor: pointer; }
+  .cart-btn:hover { border-color: var(--accent); }
+  .badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--text); color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--bg); }
+  .badge.bump { animation: bump 0.3s ease; }
+  @keyframes bump { 50% { transform: scale(1.25); } }
+
+  .cat-nav { position: sticky; top: var(--top-h); z-index: 25; background: rgba(250, 250, 251, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .cat-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .cat-in::-webkit-scrollbar { display: none; }
+  .tabs { display: flex; gap: 2px; flex: none; }
+  .tabs button, .trade-link { position: relative; flex: none; min-height: 52px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 1rem; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .tabs button:hover, .trade-link:hover { color: var(--text); }
+  .tabs button[aria-pressed="true"] { color: var(--text); }
+  .tabs button[aria-pressed="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--text); }
+  .trade-link { margin-left: 4px; }
+  .tabs button span { font-weight: 600; font-size: 0.8125rem; color: var(--muted); }
+  @media (max-width: 479px) {
+    .tabs button, .trade-link { padding: 0 9px; font-size: 0.9375rem; gap: 4px; }
+    .tabs button[aria-pressed="true"]::after { left: 9px; right: 9px; }
+    .trade-link svg { display: none; }
+    .trade-link { margin-left: 0; }
+  }
+  @media (max-width: 419px) { .tabs button span { display: none; } }
+  @media (max-width: 339px) { .tabs button, .trade-link { padding: 0 6px; font-size: 0.875rem; } .tabs button[aria-pressed="true"]::after { left: 6px; right: 6px; } .cat-in { padding: 0 10px; } }
+
+  @media (min-width: 900px) {
+    :root { --gutter: 24px; --top-h: 76px; }
+    .top { position: sticky; top: 0; }
+    .top-in { grid-template-columns: minmax(180px, 1fr) minmax(0, 640px) minmax(180px, 1fr); grid-template-areas: "brand search cart"; padding-top: 14px; padding-bottom: 14px; }
+    .cart-btn { justify-self: end; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; margin-top: 20px; }
+  .hero-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; scroll-behavior: smooth;
+    border-radius: 28px; background: #EEEAFB; border: 1px solid var(--border);
+  }
+  .hero-track::-webkit-scrollbar { display: none; }
+  .hero-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .slide-art { position: relative; width: 100%; aspect-ratio: 5 / 2; overflow: hidden; display: flex; align-items: center; background: linear-gradient(135deg, #6D3DF2 0%, #3A1FA0 100%); color: #fff; }
+  @media (min-width: 900px) { .slide-art { aspect-ratio: 16 / 5; } }
+  .slide-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide-art.main { background: linear-gradient(135deg, #1E1B2E 0%, #3A1FA0 100%); }
+  .slide-art.main.light { background: linear-gradient(135deg, #FFFFFF 0%, #EDE7FF 100%); color: var(--text); }
+  .slide-art.g1 { background: linear-gradient(135deg, #7C4DFF 0%, #4B2BB8 100%); }
+  .slide-art.g2 { background: linear-gradient(135deg, #1E1B2E 0%, #4B2BB8 100%); }
+  .slide-art.g3 { background: linear-gradient(135deg, #F6F3FD 0%, #D9CCFF 100%); color: var(--text); }
+  .slide-copy { position: relative; z-index: 1; padding: 0 clamp(20px, 5vw, 64px); max-width: 640px; }
+  .slide-main { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.75rem, 6.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.04em; }
+  .slide-main b { font-weight: 800; }
+  .slide-count { margin: 10px 0 0; font-size: clamp(0.8125rem, 2.4vw, 1.0625rem); opacity: 0.85; }
+  .slide-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 4.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .slide-sub { margin: 8px 0 0; font-size: clamp(0.8125rem, 2.2vw, 1.0625rem); opacity: 0.88; max-width: 44ch; }
+  .slide-cta { margin-top: 16px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #fff; color: var(--text); font-weight: 700; cursor: pointer; }
+  .slide-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 36px clamp(16px, 4vw, 48px) 28px; background: linear-gradient(to top, rgba(14, 11, 26, 0.72), transparent); color: #fff; }
+  .slide-text .slide-title { font-size: clamp(1.125rem, 3.6vw, 2.25rem); }
+  .hero-count { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); color: var(--text); font-size: 0.8125rem; font-weight: 600; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .hero-dots { position: absolute; left: 50%; bottom: 10px; z-index: 3; transform: translateX(-50%); display: flex; padding: 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .hero-dot { width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+  .hero-dot::before { content: ""; width: 7px; height: 7px; border-radius: 7px; background: rgba(30, 27, 46, 0.35); transition: width 0.2s, background 0.2s; }
+  .hero-dot[aria-current="true"]::before { width: 20px; background: var(--text); }
+  .hero-arrow { display: none; position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.92); color: var(--text); place-items: center; cursor: pointer; box-shadow: 0 4px 16px rgba(30, 27, 46, 0.12); }
+  .hero-arrow.prev { left: 14px; } .hero-arrow.next { right: 14px; }
+  .hero.single .hero-dots, .hero.single .hero-arrow { display: none; }
+  @media (min-width: 900px) { .hero-arrow { display: grid; } .hero.single .hero-arrow { display: none; } }
+  body.searching .hero, body.searching .brands { display: none; }
+
+  /* ---------- Brand navigation ---------- */
+  .brands { margin-top: 28px; }
+  .h2 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+  .brand-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 4px var(--gutter) 6px; margin: 0 calc(var(--gutter) * -1); }
+  .brand-row::-webkit-scrollbar { display: none; }
+  .bt { flex: none; width: 88px; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bt-icon { width: 88px; height: 88px; border-radius: 24px; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; box-shadow: 0 2px 8px rgba(124, 77, 255, 0.06); }
+  .bt-icon img { width: 62%; height: 62%; object-fit: contain; }
+  .bt-icon .mono { padding: 0; font-size: 1.25rem; color: rgba(91, 52, 214, 0.55); }
+  .bt-icon svg { color: var(--muted); }
+  .bt[aria-pressed="true"] .bt-icon { border: 2px solid var(--text); }
+  .bt-name { font-size: 0.875rem; font-weight: 600; line-height: 1.2; max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bt-count { margin-top: -4px; font-size: 0.75rem; color: var(--muted); }
+  @media (min-width: 900px) { .bt { width: 104px; } .bt-icon { width: 104px; height: 104px; border-radius: 28px; } .bt-name { max-width: 104px; } }
+
+  /* ---------- Product list ---------- */
+  .list { padding-bottom: 72px; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 14px; }
+  .count { margin: 0; font-weight: 600; color: var(--muted); font-size: 0.875rem; min-width: 0; overflow-wrap: anywhere; }
+  .sort { flex: none; min-height: 44px; max-width: 180px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-size: 0.875rem; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+
+  .card { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(30, 27, 46, 0.03); }
+  .card-link { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .card:hover { border-color: #D3C6F7; }
+  .plate { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; background: linear-gradient(180deg, #FDFCFF 0%, #F1EDFC 100%); }
+  .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; mix-blend-mode: multiply; }
+  .mono { padding: 14px; text-align: center; overflow-wrap: anywhere; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 5.5vw, 2rem); line-height: 1.05; letter-spacing: -0.03em; color: rgba(91, 52, 214, 0.3); }
+  .stamp { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; background: #FDF0E1; color: #9A5B00; font-size: 0.75rem; font-weight: 700; }
+  .card-body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 12px 14px 14px; }
+  .card-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; overflow-wrap: anywhere; }
+  .card-meta { font-size: 0.8125rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tag { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+  .tag.baru { border-color: rgba(124, 77, 255, 0.45); color: var(--accent-ink); }
+  .tag.second { background: #FFF3D6; border-color: #EBC873; color: #7A5200; }
+  .tag.rekondisi { background: #ECE9F5; border-color: transparent; color: #3A3560; }
+  .price { margin-top: auto; padding-top: 8px; padding-right: 48px; font-family: var(--font-mono); font-weight: 700; font-size: 1rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--accent-ink); }
+  .price .from { display: block; margin-bottom: 2px; font-family: var(--font-ui); font-weight: 500; font-size: 0.75rem; letter-spacing: 0; color: var(--muted); }
+  .ask { font-family: var(--font-ui); font-weight: 600; font-size: 0.9375rem; letter-spacing: 0; }
+  .stock { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 500; color: var(--ready); }
+  .stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .add { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(124, 77, 255, 0.35); }
+  .add:hover { background: #6D3DF2; }
+  .add:active { transform: scale(0.95); }
+
+  .sk { background: linear-gradient(90deg, #ECE9F5 25%, #F6F4FB 37%, #ECE9F5 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 8px; }
+  @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  .sk-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .sk-card .sk.p { aspect-ratio: 4 / 3; border-radius: 0; }
+  .sk-card .b { padding: 14px; display: grid; gap: 10px; }
+  .sk-card .l1 { height: 12px; width: 40%; } .sk-card .l2 { height: 16px; width: 85%; } .sk-card .l3 { height: 20px; width: 55%; }
+
+  .state { max-width: 440px; margin: 56px auto; text-align: center; padding: 0 8px; }
+  .state h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .state p { margin: 0 0 20px; color: var(--muted); }
+  .state .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  /* ---------- Footer + floating WhatsApp ---------- */
+  .foot { border-top: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.875rem; }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 32px var(--gutter) 40px; display: grid; gap: 24px; }
+  .foot strong { display: block; margin-bottom: 4px; color: var(--text); font-family: var(--font-display); font-size: 1.125rem; }
+  .foot p { margin: 4px 0 0; max-width: 60ch; }
+  .foot a { color: var(--accent-ink); font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+  @media (min-width: 720px) { .foot-in { grid-template-columns: 1.4fr 1fr; } }
+  .wa-fab { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); }
+  .wa-fab:hover { background: #1FBE5A; }
+
+  /* ---------- Overlays ---------- */
+  .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(30, 27, 46, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .sheet, .panel { position: fixed; z-index: 51; left: 0; right: 0; bottom: 0; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: #fff; border-radius: 24px 24px 0 0; overflow: hidden; transform: translateY(100%); visibility: hidden; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.28s; }
+  .sheet.open, .panel.open { transform: none; visibility: visible; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+  .close { position: absolute; z-index: 3; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #fff; border: 1px solid var(--border); }
+  .sheet-grid { display: flex; flex-direction: column; overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .sheet-plate { position: relative; flex: none; aspect-ratio: 16 / 10; max-height: 36vh; background: linear-gradient(180deg, #FDFCFF 0%, #F1EDFC 100%); display: grid; place-items: center; overflow: hidden; }
+  .sheet-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 16px; mix-blend-mode: multiply; }
+  .sheet-plate .mono { font-size: clamp(2rem, 9vw, 3.5rem); }
+  .sheet-main { display: flex; flex-direction: column; }
+  .sheet-info { padding: 20px var(--gutter) 24px; }
+  .sheet-brand { margin: 0 0 4px; color: var(--muted); font-size: 0.875rem; }
+  .sheet-title { margin: 0 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.03em; overflow-wrap: anywhere; padding-right: 40px; }
+  .sheet-stock { margin: 14px 0 0; }
+  .variants { margin: 20px 0 0; padding: 0; border: 0; display: grid; gap: 8px; }
+  .variants legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+  .variant { position: relative; display: block; }
+  .variant input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .v-body { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+  .v-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CFC7E8; display: grid; place-items: center; }
+  .v-text { flex: 1; min-width: 0; }
+  .v-title { font-weight: 600; overflow-wrap: anywhere; }
+  .v-sub { color: var(--muted); font-size: 0.875rem; }
+  .v-end { text-align: right; }
+  .v-price { font-family: var(--font-mono); font-weight: 700; font-size: 0.9375rem; color: var(--accent-ink); }
+  .v-qty { color: var(--ready); font-size: 0.8125rem; font-weight: 500; }
+  .variant input:checked + .v-body { border-color: var(--accent); background: var(--surface2); box-shadow: inset 0 0 0 1px var(--accent); }
+  .variant input:checked + .v-body .v-dot { border-color: var(--accent); background: var(--accent); }
+  .variant input:checked + .v-body .v-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .variant input:focus-visible + .v-body { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .note { margin: 18px 0 0; color: var(--muted); font-size: 0.8125rem; }
+  .stub { position: sticky; bottom: 0; padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom)); background: var(--surface2); border-top: 1px solid var(--border); }
+  .stub-price { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .stub-label { color: var(--muted); font-weight: 500; }
+  .stub-amt { font-family: var(--font-mono); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -0.03em; color: var(--accent-ink); }
+  .stub-amt .ask { font-size: 1rem; }
+  .stub-actions { display: flex; gap: 10px; }
+  .stub-actions .btn-accent { flex: 1; }
+  .icon-only { width: 48px; padding: 0; flex: none; }
+  .icon-only .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (min-width: 560px) { .icon-only { width: auto; padding: 0 16px; } .icon-only .lbl { position: static; width: auto; height: auto; clip: auto; } }
+
+  @media (min-width: 820px) {
+    .sheet { left: 50%; right: auto; top: 50%; bottom: auto; width: min(900px, 92vw); max-height: 88vh; border-radius: 24px; transform: translate(-50%, -46%) scale(0.98); opacity: 0; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0s linear 0.28s; }
+    .sheet.open { transform: translate(-50%, -50%); opacity: 1; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0s; }
+    .sheet-grid { display: grid; grid-template-columns: 5fr 6fr; overflow: hidden; max-height: 88vh; }
+    .sheet-plate { aspect-ratio: auto; max-height: none; height: 100%; min-height: 380px; }
+    .sheet-main { min-height: 0; max-height: 88vh; }
+    .sheet-info { flex: 1; overflow: auto; padding-top: 28px; }
+    .stub { position: static; }
+    .panel { left: auto; top: 0; bottom: 0; right: 0; width: 440px; max-height: none; border-radius: 24px 0 0 24px; transform: translateX(100%); }
+    .panel.open { transform: none; }
+  }
+
+  .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 12px var(--gutter); border-bottom: 1px solid var(--border); }
+  .panel-head h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .panel-body { flex: 1; overflow: auto; padding: 8px var(--gutter) 16px; overscroll-behavior: contain; }
+  .panel-foot { padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom)); background: var(--surface2); border-top: 1px solid var(--border); display: grid; gap: 10px; }
+  .panel-foot:empty { display: none; }
+  .cl { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .cl-img { position: relative; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #FDFCFF, #F1EDFC); display: grid; place-items: center; }
+  .cl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 4px; mix-blend-mode: multiply; }
+  .cl-img .mono { padding: 2px; font-size: 0.7rem; }
+  .cl-name { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .cl-sub { color: var(--muted); font-size: 0.8125rem; }
+  .cl-price { margin-top: 4px; font-family: var(--font-mono); font-weight: 700; font-size: 0.9375rem; color: var(--accent-ink); }
+  .cl-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+  .qty button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; }
+  .qty button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .qty span { min-width: 22px; text-align: center; font-weight: 600; }
+  .rm { border: 0; background: transparent; color: var(--muted); font-size: 0.8125rem; cursor: pointer; text-decoration: underline; min-height: 32px; padding: 0 4px; }
+  .total { display: flex; align-items: baseline; justify-content: space-between; }
+  .total span { color: var(--muted); }
+  .total strong { font-family: var(--font-mono); font-size: 1.375rem; letter-spacing: -0.03em; color: var(--accent-ink); }
+  .linkbtn { border: 0; background: transparent; color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 36px; font-size: 0.875rem; }
+  .fine { margin: 0; color: var(--muted); font-size: 0.8125rem; }
+  .form { display: grid; gap: 14px; padding-top: 8px; }
+  .field { display: grid; gap: 6px; font-weight: 600; font-size: 0.875rem; }
+  .field input, .field select, .field textarea { min-height: 48px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; font-weight: 400; font-size: 1rem; width: 100%; }
+  .field textarea { min-height: 84px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .done { text-align: center; padding: 28px 4px 8px; }
+  .done .tick { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: rgba(46, 213, 115, 0.16); color: var(--ready); }
+  .done .tick.bad { background: rgba(255, 92, 122, 0.14); color: #C2264B; }
+  .done h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; }
+  .done p { margin: 0 0 10px; color: var(--muted); }
+  .done .no { display: inline-block; margin: 4px 0 12px; padding: 6px 14px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); font-family: var(--font-mono); font-weight: 700; color: var(--accent-ink); }
+  .err { margin: 0; color: #C2264B; font-size: 0.875rem; font-weight: 600; min-height: 1.2em; }
+
+  .toast { position: fixed; left: 50%; bottom: 92px; z-index: 80; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px; background: var(--text); color: #fff; font-weight: 500; font-size: 0.9rem; transition: opacity 0.2s, transform 0.2s; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.top { bottom: auto; top: 18px; transform: translate(-50%, -16px); }
+  .toast.top.show { transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-track { scroll-behavior: auto; }
+    .sk, .badge.bump { animation: none; }
+    .sheet, .sheet.open, .panel, .panel.open, .scrim, .toast, .hero-dot::before { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#produk">Lewati ke daftar produk</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Eksfone, kembali ke awal">
+      <span class="logo-box"><img data-logo alt="" width="24" height="24"></span>
+      <span class="brand-txt"><strong>Eksfone</strong><span class="live" id="live"><i></i><span id="liveTxt">Live</span></span></span>
+    </a>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr-only">Cari produk</span>
+      <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cari produk, merek, atau kategori..." />
+      <button class="clear" id="clearSearch" type="button" aria-label="Hapus pencarian">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </label>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Buka keranjang">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+      <span class="badge" id="cartBadge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<nav class="cat-nav" aria-label="Kategori produk">
+  <div class="cat-in">
+    <div class="tabs seg" role="group" aria-label="Jenis produk">
+      <button type="button" data-folder="phone" aria-pressed="true">Handphone <span id="nPhone"></span></button>
+      <button type="button" data-folder="accessory" aria-pressed="false">Aksesoris <span id="nAcc"></span></button>
+    </div>
+    <button class="trade-link" id="tradeBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+      Tukar Tambah
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <h1 class="sr-only">Eksfone, katalog HP dan aksesoris</h1>
+
+  <section class="hero single" id="hero" aria-roledescription="carousel" aria-label="Promo Eksfone">
+    <div class="hero-track" id="heroTrack"></div>
+    <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Slide sebelumnya">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="hero-arrow next" id="heroNext" type="button" aria-label="Slide berikutnya">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <section class="brands" id="brands" aria-labelledby="brandsH" hidden>
+    <h2 class="h2" id="brandsH">Belanja berdasarkan Merek</h2>
+    <div class="brand-row" id="brandRow"></div>
+  </section>
+
+  <section class="list">
+    <h2 class="sr-only" id="produk" tabindex="-1">Daftar produk</h2>
+    <div class="toolbar">
+      <p class="count" id="resultInfo" aria-live="polite"></p>
+      <select class="sort" id="sortSelect" aria-label="Urutkan produk">
+        <option value="new">Terbaru</option>
+        <option value="low">Harga terendah</option>
+        <option value="high">Harga tertinggi</option>
+        <option value="name">Nama A-Z</option>
+      </select>
+    </div>
+    <div id="content" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Eksfone</strong>
+      <p id="footAddr"></p>
+      <p>Harga dan stok bisa berubah sewaktu-waktu. Konfirmasi ke toko sebelum transfer.</p>
+    </div>
+    <div id="footLinks"></div>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp Eksfone" hidden></a>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <button class="close" id="sheetClose" type="button" aria-label="Tutup detail produk">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="sheet-grid" id="sheetGrid">
+    <div class="sheet-plate" id="sheetPlate"></div>
+    <div class="sheet-main">
+      <div class="sheet-info" id="sheetInfo"></div>
+      <div class="stub" id="sheetStub"></div>
+    </div>
+  </div>
+</div>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true">
+  <div class="panel-head">
+    <h2 id="panelTitle"></h2>
+    <button class="icon-btn" id="panelClose" type="button" aria-label="Tutup">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-foot" id="panelFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const STORE_NAME = "Eksfone";
+  const LOGO = "data:image/png;base64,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";
+  const SUPABASE_URL = "https://fmglqhraovgrqrmqvyka.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_-cHc-zvjw9kHqg6Es6Yduw_H3P_RRqT";
+  const REFRESH_MS = 60000;
+  const HERO_MS = 6000;
+  const CART_KEY = "eksfone_cart_v1";
+
+  const svg = (d, w) => '<svg width="' + (w || 18) + '" height="' + (w || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+  const WA_PATH = '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.2 8.6c-.5.5-.6 1.3-.2 2.2.9 1.8 2.4 3.1 4.2 3.9.8.3 1.5.2 2-.3l.3-.4c.2-.3.1-.6-.1-.8l-1-.7c-.3-.2-.6-.1-.8.1l-.3.3c-.9-.4-1.6-1.1-2-2l.3-.3c.2-.2.3-.5.1-.8l-.6-1c-.2-.3-.6-.4-.9-.1z"/>';
+  const ICON_WA = svg(WA_PATH);
+  const ICON_WA_LG = svg(WA_PATH, 28);
+  const ICON_PIN = svg('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>');
+  const ICON_SHARE = svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>');
+  const ICON_PLUS = svg('<path d="M12 5v14M5 12h14"/>', 22);
+  const ICON_MINUS = svg('<path d="M5 12h14"/>', 16);
+  const ICON_PLUS_S = svg('<path d="M12 5v14M5 12h14"/>', 16);
+  const ICON_PHONE = svg('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>', 30);
+  const ICON_BOX = svg('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', 30);
+
+  const $ = (sel) => document.querySelector(sel);
+  // Tulis ulang DOM hanya kalau isinya berubah, supaya refresh otomatis tidak mereset fokus dan gambar
+  const setHtml = (el, html) => { if (el._sig === html) return; el._sig = html; el.innerHTML = html; };
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rp = (n) => Math.round(n || 0).toLocaleString("id-ID");
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("img[data-logo]").forEach((i) => { i.src = LOGO; });
+
+  const state = {
+    products: [],
+    banners: [],
+    brandIcons: {},
+    settings: { phone: "", address: "", heroImage: "", heroTextDark: false },
+    status: "loading",
+    folder: "phone",
+    query: "",
+    filter: "",
+    sort: "new",
+    ov: null,          // null | "sheet" | "cart" | "trade"
+    openId: null,
+    variantKey: null,
+    pushed: false,
+    lastFocus: null,
+    updatedAt: 0,
+    cart: loadCart(),
+    cartChecked: false,
+    sheetSig: "",
+    panelSig: "",
+    wasSearching: false,
+    lastFocusHref: "",
+    buyer: loadBuyer(),
+    done: null,       // hasil kirim pesanan / tukar tambah: { kind, ok, no, href, name, phone }
+    sending: false,
+  };
+
+  /* ---------- Cart storage ---------- */
+  function loadCart() {
+    try {
+      const a = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(a)
+        ? a.filter((x) => x && typeof x.id === "string" && Number(x.qty) > 0).map((x) => ({ id: x.id, vk: String(x.vk || ""), qty: Math.floor(Number(x.qty)) }))
+        : [];
+    } catch (e) { return []; }
+  }
+  const BUYER_KEY = "eksfone_buyer_v1";
+  function loadBuyer() {
+    try { const b = JSON.parse(localStorage.getItem(BUYER_KEY) || "{}"); return { name: String(b.name || ""), phone: String(b.phone || ""), note: "" }; }
+    catch (e) { return { name: "", phone: "", note: "" }; }
+  }
+  function saveBuyer() { try { localStorage.setItem(BUYER_KEY, JSON.stringify({ name: state.buyer.name, phone: state.buyer.phone })); } catch (e) { /* penyimpanan dimatikan */ } }
+  function genNo(prefix) {
+    const d = new Date(), p = (n) => String(n).padStart(2, "0");
+    return prefix + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  async function postRow(table, row) {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + table, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    });
+    if (!res.ok) throw new Error(table + " " + res.status);
+  }
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(state.cart)); } catch (e) { /* penyimpanan dimatikan */ } }
+  const cartCount = () => state.cart.reduce((n, l) => n + l.qty, 0);
+
+  /* ---------- Data ---------- */
+  function normalize(row) {
+    const type = row.type === "accessory" ? "accessory" : "phone";
+    const units = Array.isArray(row.units) ? row.units : [];
+    let variants = [];
+    if (type === "phone") {
+      const map = new Map();
+      units.forEach((u) => {
+        const price = Number(u.sellPrice) || 0;
+        const key = [u.color || "", u.condition || "", u.completeness || "", price].join("|");
+        const g = map.get(key) || { key, color: u.color || "", condition: u.condition || "", completeness: u.completeness || "", price, count: 0 };
+        g.count += 1;
+        map.set(key, g);
+      });
+      variants = [...map.values()].sort((a, b) => (a.price || 1e15) - (b.price || 1e15));
+    }
+    const stock = type === "phone" ? units.length : Number(row.stock_qty) || 0;
+    let prices = type === "phone" ? variants.map((v) => v.price).filter((v) => v > 0) : [];
+    if (!prices.length && Number(row.sell_price) > 0) prices = [Number(row.sell_price)];
+    const conditions = [...new Set(variants.map((v) => v.condition).filter(Boolean))];
+    const hay = [row.name, row.brand, row.category]
+      .concat(variants.map((v) => v.color + " " + v.condition + " " + v.completeness))
+      .join(" ").toLowerCase();
+    return {
+      id: String(row.id), type,
+      name: row.name || "Produk",
+      brand: row.brand || "",
+      category: row.category || "",
+      image: /^https?:\/\//i.test(row.image_url || "") ? row.image_url : "",
+      createdAt: row.created_at || "",
+      stock, variants, conditions, hay,
+      minPrice: prices.length ? Math.min(...prices) : 0,
+      maxPrice: prices.length ? Math.max(...prices) : 0,
+    };
+  }
+
+  async function fetchJson(path) {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: { apikey: SUPABASE_KEY } });
+    if (!res.ok) throw new Error(path + " " + res.status);
+    return res.json();
+  }
+
+  async function fetchSettings() {
+    try { return await fetchJson("settings?id=eq.1&select=phone,address,hero_image_url,hero_text_dark"); }
+    catch (e) { return fetchJson("settings?id=eq.1&select=phone,address"); } // kolom hero belum dibuat
+  }
+
+  async function load(silent) {
+    if (!silent) { state.status = "loading"; renderAll(); }
+    const [prod, sett, ban, ico] = await Promise.allSettled([
+      fetchJson("catalog_products?select=id,type,name,brand,category,sell_price,image_url,stock_qty,created_at,units&order=created_at.desc"),
+      fetchSettings(),
+      fetchJson("hero_banners?select=id,title,subtitle,image_url,sort_order&active=eq.true&order=sort_order.asc"),
+      fetchJson("brand_icons?select=brand,image_url"),
+    ]);
+    if (prod.status !== "fulfilled" || !Array.isArray(prod.value)) {
+      console.error(prod.reason || "Respons katalog tidak valid");
+      if (!silent) { state.status = "error"; renderAll(); } else { renderTop(); }
+      return;
+    }
+    state.products = prod.value.map(normalize).filter((p) => p.stock > 0);
+    if (sett.status === "fulfilled" && sett.value && sett.value[0]) {
+      const s = sett.value[0];
+      state.settings = { phone: s.phone || "", address: s.address || "", heroImage: /^https?:\/\//i.test(s.hero_image_url || "") ? s.hero_image_url : "", heroTextDark: s.hero_text_dark === true };
+    }
+    if (ban.status === "fulfilled" && Array.isArray(ban.value)) state.banners = ban.value;
+    if (ico.status === "fulfilled" && Array.isArray(ico.value)) {
+      state.brandIcons = {};
+      ico.value.forEach((r) => { if (r && r.brand && /^https?:\/\//i.test(r.image_url || "")) state.brandIcons[String(r.brand).toLowerCase()] = r.image_url; });
+    }
+    state.status = "ready";
+    state.updatedAt = Date.now();
+    reconcileCart();
+    renderAll();
+    syncOverlay(true);
+  }
+
+  function reconcileCart() {
+    const before = state.cart.length;
+    state.cart = state.cart.filter((l) => {
+      const p = byId(l.id);
+      if (!p) return false;
+      if (p.type === "phone") return p.variants.some((v) => v.key === l.vk);
+      return true;
+    });
+    state.cart.forEach((l) => { l.qty = Math.min(l.qty, lineMax(l)); });
+    state.cart = state.cart.filter((l) => l.qty > 0);
+    saveCart();
+    if (!state.cartChecked) {
+      state.cartChecked = true;
+      if (state.cart.length < before) toast("Sebagian item di keranjang sudah tidak tersedia.");
+    }
+  }
+
+  /* ---------- Helpers ---------- */
+  function waNumber() {
+    let n = (state.settings.phone || "").replace(/[^0-9]/g, "");
+    if (n.length < 8) return "";
+    if (n.startsWith("0")) n = "62" + n.slice(1);
+    else if (!n.startsWith("62")) n = "62" + n;
+    return n;
+  }
+  function waHref(text) { const n = waNumber(); return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(text) : ""; }
+  const generalChat = () => waHref("Halo " + STORE_NAME + ", saya mau tanya produk yang ada di katalog.");
+  const mapHref = () => state.settings.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STORE_NAME + " " + state.settings.address) : "";
+  const productUrl = (p) => location.origin + location.pathname + "#p=" + encodeURIComponent(p.id);
+  const byId = (id) => state.products.find((p) => p.id === id);
+  const condClass = (c) => ({ baru: "baru", second: "second", rekondisi: "rekondisi" }[String(c).toLowerCase()] || "");
+  const ofType = (t) => state.products.filter((p) => p.type === t);
+  const newestFirst = (a, b) => String(b.createdAt).localeCompare(String(a.createdAt));
+  const variantText = (v) => (v ? [v.color, v.condition, v.completeness].filter(Boolean).join(", ") : "");
+  function lineMax(l) {
+    const p = byId(l.id);
+    if (!p) return 0;
+    if (p.type === "phone") { const v = p.variants.find((x) => x.key === l.vk); return v ? v.count : 0; }
+    return p.stock;
+  }
+
+  function priceHtml(p) {
+    if (!p.minPrice) return '<span class="ask">Tanya harga</span>';
+    const from = p.maxPrice > p.minPrice ? '<span class="from">Mulai dari</span>' : "";
+    return from + "<span>Rp" + rp(p.minPrice) + "</span>";
+  }
+  const stockText = (p) => (p.type === "phone" ? p.stock + " unit ready" : "Stok " + p.stock);
+
+  function visibleItems() {
+    const q = state.query.trim().toLowerCase();
+    let items = state.products.filter((p) => p.type === state.folder);
+    items = items.filter((p) => (!state.filter || p.brand === state.filter) && (!q || p.hay.includes(q)));
+    const priceAsc = (p) => p.minPrice || 1e15;
+    const sorters = {
+      new: newestFirst,
+      low: (a, b) => priceAsc(a) - priceAsc(b),
+      high: (a, b) => b.maxPrice - a.maxPrice,
+      name: (a, b) => a.name.localeCompare(b.name, "id"),
+    };
+    return items.sort(sorters[state.sort] || sorters.new);
+  }
+
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.toggle("top", !!state.ov);
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  /* ---------- Render: page ---------- */
+  function renderAll() {
+    renderTop(); renderHero(); renderBrands(); renderControls(); renderGrid(); renderFooter();
+    if (state.ov === "sheet") renderSheet();
+    if (state.ov === "cart") renderCart();
+  }
+
+  function renderTop() {
+    const off = state.status === "error";
+    $("#live").classList.toggle("off", off);
+    $("#liveTxt").textContent = off ? "Offline" : "Live";
+    const n = cartCount();
+    const badge = $("#cartBadge");
+    badge.hidden = n === 0;
+    badge.textContent = n > 99 ? "99+" : String(n);
+    $("#cartBtn").setAttribute("aria-label", n ? "Buka keranjang, " + n + " item" : "Buka keranjang");
+    const chat = generalChat();
+    const fab = $("#waFab");
+    fab.hidden = !chat;
+    if (chat) { fab.setAttribute("href", chat); fab.innerHTML = ICON_WA_LG; }
+  }
+
+  /* Hero carousel */
+  const hero = { idx: 0, n: 0, html: "", paused: false, stopped: false };
+  const FALLBACK_SLIDES = [
+    { cls: "g1", title: "Tukar tambah HP lama kamu", sub: "Ajukan taksiran lewat WhatsApp, tanpa ribet.", cta: "Ajukan tukar tambah", go: "#tukar-tambah" },
+    { cls: "g2", title: "Kondisi jelas, harga transparan", sub: "Kondisi, kelengkapan, dan harga tiap unit tampil di setiap produk." },
+    { cls: "g3", title: "Second aja puas, kenapa harus baru?", sub: "Jual beli HP Android dan Apple, baru maupun second." },
+  ];
+  const slideWrap = (inner, i, n) => '<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " dari " + n + '">' + inner + "</div>";
+
+  function slideMain(i, n) {
+    const s = state.settings;
+    const total = state.products.length;
+    const count = state.status === "ready" && total ? total + " produk tersedia" : "";
+    if (s.heroImage) {
+      return slideWrap('<div class="slide-art main"><img class="slide-bg" src="' + esc(s.heroImage) + '" alt="Eksfone">' + (count ? '<span class="hero-count">' + count + "</span>" : "") + "</div>", i, n);
+    }
+    return slideWrap(
+      '<div class="slide-art main' + (s.heroTextDark ? " light" : "") + '"><div class="slide-copy"><p class="slide-main">semuanya di <b>' + STORE_NAME + ".</b></p>" +
+      (count ? '<p class="slide-count">' + count + " di " + STORE_NAME + "</p>" : "") + "</div></div>", i, n);
+  }
+  function slideBanner(b, i, n) {
+    const hasText = b.title || b.subtitle;
+    return slideWrap(
+      '<div class="slide-art">' +
+        (/^https?:\/\//i.test(b.image_url || "") ? '<img class="slide-bg" src="' + esc(b.image_url) + '" alt="' + esc(b.title || "Promo " + STORE_NAME) + '" loading="lazy">' : "") +
+        (hasText ? '<div class="slide-text">' + (b.title ? '<p class="slide-title">' + esc(b.title) + "</p>" : "") + (b.subtitle ? '<p class="slide-sub">' + esc(b.subtitle) + "</p>" : "") + "</div>" : "") +
+      "</div>", i, n);
+  }
+  function slideFallback(f, i, n) {
+    return slideWrap('<div class="slide-art ' + f.cls + '"><div class="slide-copy"><p class="slide-title">' + esc(f.title) + '</p><p class="slide-sub">' + esc(f.sub) + "</p>" +
+      (f.cta ? '<button class="slide-cta" type="button" data-go="' + f.go + '">' + esc(f.cta) + "</button>" : "") + "</div></div>", i, n);
+  }
+
+  function renderHero() {
+    const makers = [slideMain].concat(state.banners.length ? state.banners.map((b) => (i, n) => slideBanner(b, i, n)) : FALLBACK_SLIDES.map((f) => (i, n) => slideFallback(f, i, n)));
+    const n = makers.length;
+    const html = makers.map((m, i) => m(i, n)).join("");
+    const track = $("#heroTrack");
+    if (html !== hero.html) {
+      hero.html = html;
+      hero.n = n;
+      track.innerHTML = html;
+      hero.idx = Math.min(hero.idx, n - 1);
+      track.scrollTo({ left: hero.idx * track.clientWidth, behavior: "instant" });
+      $("#heroDots").innerHTML = Array.from({ length: n }, (_, i) => '<button class="hero-dot" type="button" data-slide="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>').join("");
+    }
+    $("#hero").classList.toggle("single", n < 2);
+    syncHero();
+  }
+  function syncHero() {
+    document.querySelectorAll("#heroDots .hero-dot").forEach((d, i) => d.setAttribute("aria-current", String(i === hero.idx)));
+    document.querySelectorAll("#heroTrack .hero-slide").forEach((s, i) => { s.inert = i !== hero.idx; });
+  }
+  function heroGo(i) {
+    if (hero.n < 2) return;
+    const track = $("#heroTrack");
+    const t = (i + hero.n) % hero.n;
+    track.scrollTo({ left: t * track.clientWidth, behavior: reduceMotion() ? "instant" : "smooth" });
+  }
+  function onHeroScroll() {
+    const track = $("#heroTrack");
+    const i = Math.max(0, Math.min(hero.n - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+    if (i !== hero.idx) { hero.idx = i; syncHero(); }
+  }
+
+  /* Brand navigation */
+  function brandTally() {
+    const tally = new Map();
+    ofType(state.folder).forEach((p) => { if (p.brand) tally.set(p.brand, (tally.get(p.brand) || 0) + 1); });
+    return [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "id"));
+  }
+  function renderBrands() {
+    const ready = state.status === "ready";
+    const tally = brandTally();
+    if (state.filter && !tally.some(([b]) => b === state.filter)) state.filter = "";
+    const sec = $("#brands");
+    sec.hidden = !ready || tally.length === 0;
+    if (sec.hidden) return;
+    const total = ofType(state.folder).length;
+    const allSub = state.folder === "phone" ? total + " HP" : total + " item";
+    const tile = (brand, label, sub, icon) =>
+      '<button class="bt" type="button" data-brand="' + esc(brand) + '" aria-pressed="' + (state.filter === brand) + '"><span class="bt-icon">' + icon + '</span><span class="bt-name">' + esc(label) + '</span><span class="bt-count">' + esc(sub) + "</span></button>";
+    setHtml($("#brandRow"),
+      tile("", "Semua", allSub, state.folder === "phone" ? ICON_PHONE : ICON_BOX) +
+      tally.map(([b, n]) => {
+        const url = state.brandIcons[b.toLowerCase()];
+        const icon = url ? '<img src="' + esc(url) + '" alt="" loading="lazy" data-fb="' + esc(b.slice(0, 2)) + '">' : '<span class="mono" aria-hidden="true">' + esc(b.slice(0, 2)) + "</span>";
+        return tile(b, b, String(n), icon);
+      }).join(""));
+  }
+
+  function renderControls() {
+    const ready = state.status === "ready";
+    $("#nPhone").textContent = ready ? "(" + ofType("phone").length + ")" : "";
+    $("#nAcc").textContent = ready ? "(" + ofType("accessory").length + ")" : "";
+    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.folder === state.folder)));
+    $("#sortSelect").value = state.sort;
+  }
+
+  function cardHtml(p) {
+    const fb = esc(p.brand || p.category || p.name);
+    const plate = p.image
+      ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" decoding="async" data-fb="' + fb + '">'
+      : '<div class="mono" aria-hidden="true">' + fb + "</div>";
+    const stamp = p.stock <= 2 ? '<span class="stamp">Sisa ' + p.stock + "</span>" : "";
+    const tags = (p.type === "phone" ? p.conditions : []).map((c) => '<span class="tag ' + condClass(c) + '">' + esc(c) + "</span>").join("");
+    const meta = [p.brand, p.type === "phone" ? "Smartphone" : p.category].filter(Boolean).join(" · ");
+    return (
+      '<article class="card">' +
+        '<a class="card-link" href="#p=' + encodeURIComponent(p.id) + '">' +
+          '<div class="plate">' + plate + stamp + "</div>" +
+          '<div class="card-body">' +
+            '<div class="card-name">' + esc(p.name) + "</div>" +
+            (meta ? '<div class="card-meta">' + esc(meta) + "</div>" : "") +
+            (tags ? '<div class="tags">' + tags + "</div>" : "") +
+            '<div class="price">' + priceHtml(p) + "</div>" +
+            '<div class="stock">' + stockText(p) + "</div>" +
+          "</div>" +
+        "</a>" +
+        '<button class="add" type="button" data-add="' + esc(p.id) + '" aria-label="Tambah ' + esc(p.name) + ' ke keranjang">' + ICON_PLUS + "</button>" +
+      "</article>"
+    );
+  }
+
+  function skeletonHtml() {
+    const one = '<div class="sk-card" aria-hidden="true"><div class="sk p"></div><div class="b"><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></div></div>';
+    return '<p class="sr-only">Memuat katalog</p><div class="grid">' + one.repeat(8) + "</div>";
+  }
+  const stateHtml = (title, text, buttons) => '<div class="state"><h2>' + title + "</h2><p>" + text + '</p><div class="row">' + (buttons || "") + "</div></div>";
+
+  function renderGrid() {
+    const el = $("#content");
+    const q = state.query.trim();
+    const searching = q !== "";
+    document.body.classList.toggle("searching", searching);
+    if (state.wasSearching && !searching) { const t = $("#heroTrack"); t.scrollTo({ left: hero.idx * t.clientWidth, behavior: "instant" }); }
+    state.wasSearching = searching;
+    $("#clearSearch").classList.toggle("show", state.query !== "");
+    const info = $("#resultInfo");
+    if (state.status === "loading") { info.textContent = ""; setHtml(el, skeletonHtml()); return; }
+    if (state.status === "error") {
+      info.textContent = "";
+      setHtml(el, stateHtml("Katalog belum bisa dimuat", "Periksa koneksi internet, lalu coba lagi.", '<button class="btn btn-line" type="button" id="retry">Muat ulang katalog</button>'));
+      return;
+    }
+    const chat = generalChat();
+    const chatBtn = chat ? '<a class="btn btn-wa" href="' + esc(chat) + '" target="_blank" rel="noopener">' + ICON_WA + "Tanya ke toko</a>" : "";
+    if (!state.products.length) {
+      info.textContent = "";
+      setHtml(el, stateHtml("Katalog sedang disiapkan", "Produk akan muncul di sini begitu stok masuk. Cari unit tertentu? Tanya langsung ke toko.", chatBtn));
+      return;
+    }
+    const items = visibleItems();
+    if (!items.length) {
+      info.textContent = "0 produk";
+      const otherFolder = state.folder === "phone" ? "accessory" : "phone";
+      const otherName = otherFolder === "phone" ? "Handphone" : "Aksesoris";
+      const others = q ? ofType(otherFolder).filter((p) => p.hay.includes(q.toLowerCase())).length : 0;
+      const title = q ? "Tidak ada hasil untuk “" + esc(q) + "”" : "Belum ada produk di kategori ini";
+      let btns = "";
+      if (others) btns += '<button class="btn btn-line" type="button" data-switch="' + otherFolder + '">Lihat ' + others + " hasil di " + otherName + "</button>";
+      if (q || state.filter) btns += '<button class="btn btn-line" type="button" id="resetFilters">Hapus pencarian dan filter</button>';
+      setHtml(el, stateHtml(title, "Coba kata lain, atau tanya langsung ke toko.", btns + chatBtn));
+      return;
+    }
+    info.textContent = q ? items.length + " hasil untuk “" + q + "”" : items.length + " produk" + (state.filter ? " " + state.filter : "");
+    setHtml(el, '<div class="grid">' + items.map(cardHtml).join("") + "</div>");
+  }
+
+  function renderFooter() {
+    const s = state.settings;
+    $("#footAddr").textContent = s.address || "";
+    $("#footAddr").hidden = !s.address;
+    const chat = generalChat();
+    const map = mapHref();
+    const links = [chat ? '<a href="' + esc(chat) + '" target="_blank" rel="noopener">WhatsApp ' + esc(s.phone) + "</a>" : "", map ? '<a href="' + esc(map) + '" target="_blank" rel="noopener">Lihat lokasi toko</a>' : "", '<a href="https://instagram.com/eksfone" target="_blank" rel="noopener">Instagram @eksfone</a>', '<a href="/katalog-pdf">Katalog PDF</a>'].filter(Boolean);
+    setHtml($("#footLinks"), '<p style="display:grid;gap:6px;margin:0">' + links.join("") + "</p>");
+  }
+
+  /* ---------- Detail sheet ---------- */
+  const selectedVariant = (p) => p.variants.find((v) => v.key === state.variantKey) || p.variants[0] || null;
+
+  function renderSheet() {
+    const p = byId(state.openId);
+    if (!p) return;
+    const sig = JSON.stringify([p.id, p.name, p.image, p.stock, p.brand, p.category, p.variants, p.minPrice]);
+    if (sig === state.sheetSig) return;
+    state.sheetSig = sig;
+    $("#sheetPlate").innerHTML = p.image
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" data-fb="' + esc(p.name) + '">'
+      : '<div class="mono" aria-hidden="true">' + esc(p.brand || p.category || p.name) + "</div>";
+    let variants = "";
+    if (p.type === "phone" && p.variants.length) {
+      const sel = selectedVariant(p);
+      variants =
+        '<fieldset class="variants"><legend>Pilih varian yang ready</legend>' +
+        p.variants.map((v) => {
+          const title = v.color || v.condition || "Unit";
+          const sub = [v.color ? v.condition : "", v.completeness].filter(Boolean).join(", ");
+          return (
+            '<label class="variant"><input type="radio" name="variant" value="' + esc(v.key) + '"' + (sel && sel.key === v.key ? " checked" : "") + ">" +
+              '<span class="v-body"><span class="v-dot"></span>' +
+                '<span class="v-text"><span class="v-title">' + esc(title) + "</span>" + (sub ? '<br><span class="v-sub">' + esc(sub) + "</span>" : "") + "</span>" +
+                '<span class="v-end"><span class="v-price">' + (v.price ? "Rp" + rp(v.price) : "Tanya harga") + '</span><br><span class="v-qty">' + v.count + " unit</span></span>" +
+              "</span></label>"
+          );
+        }).join("") + "</fieldset>";
+    }
+    const tags = [p.brand && '<span class="tag">' + esc(p.brand) + "</span>", p.category && '<span class="tag">' + esc(p.category) + "</span>"].filter(Boolean).join("");
+    $("#sheetInfo").innerHTML =
+      (p.type === "accessory" && p.brand ? '<p class="sheet-brand">' + esc(p.brand) + "</p>" : "") +
+      '<h2 class="sheet-title" id="sheetTitle">' + esc(p.name) + "</h2>" +
+      (tags ? '<div class="tags">' + tags + "</div>" : "") +
+      '<p class="stock sheet-stock">' + stockText(p) + "</p>" +
+      variants +
+      '<p class="note">Harga dan stok bisa berubah. Konfirmasi ke toko sebelum transfer.</p>';
+    $("#sheetInfo").querySelectorAll('input[name="variant"]').forEach((r) => r.addEventListener("change", () => { state.variantKey = r.value; renderStub(); }));
+    renderStub();
+  }
+
+  function renderStub() {
+    const p = byId(state.openId);
+    if (!p) return;
+    const v = p.type === "phone" ? selectedVariant(p) : null;
+    const price = v ? v.price : p.minPrice;
+    const detail = variantText(v);
+    let msg = "Halo " + STORE_NAME + ", saya tertarik dengan *" + p.name + "*";
+    if (detail) msg += " (" + detail + ")";
+    if (price) msg += " harga Rp" + rp(price);
+    msg += ". Apakah masih tersedia?\n" + productUrl(p);
+    const href = waHref(msg);
+    $("#sheetStub").innerHTML =
+      '<div class="stub-price"><span class="stub-label">Harga</span><span class="stub-amt">' + (price ? "Rp" + rp(price) : '<span class="ask">Tanya harga</span>') + "</span></div>" +
+      '<div class="stub-actions">' +
+        '<button class="btn btn-accent" type="button" id="addBtn">' + ICON_PLUS_S + "Tambah ke keranjang</button>" +
+        (href ? '<a class="btn btn-wa icon-only" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="Pesan lewat WhatsApp">' + ICON_WA + '<span class="lbl">WhatsApp</span></a>' : "") +
+        '<button class="btn btn-line icon-only" type="button" id="shareBtn" aria-label="Bagikan produk">' + ICON_SHARE + '<span class="lbl">Bagikan</span></button>' +
+      "</div>";
+  }
+
+  async function shareProduct() {
+    const p = byId(state.openId);
+    if (!p) return;
+    const data = { title: p.name, text: p.name + " di " + STORE_NAME, url: productUrl(p) };
+    if (navigator.share) { try { await navigator.share(data); } catch (e) { /* dibatalkan */ } return; }
+    try { await navigator.clipboard.writeText(data.url); toast("Link produk disalin"); }
+    catch (e) { toast("Salin link dari kolom alamat browser"); }
+  }
+
+  /* ---------- Cart ---------- */
+  function addToCart(p, vk) {
+    const line = state.cart.find((l) => l.id === p.id && l.vk === vk);
+    const max = p.type === "phone" ? (p.variants.find((v) => v.key === vk) || { count: 0 }).count : p.stock;
+    if (line && line.qty >= max) { toast("Stok tersisa " + max + " unit"); return; }
+    if (line) line.qty += 1; else state.cart.push({ id: p.id, vk, qty: 1 });
+    saveCart();
+    renderTop();
+    const b = $("#cartBadge");
+    b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+    toast("Ditambahkan ke keranjang");
+    if (state.ov === "cart") renderCart();
+  }
+
+  function cartLines() {
+    return state.cart.map((l, i) => {
+      const p = byId(l.id);
+      const v = p && p.type === "phone" ? p.variants.find((x) => x.key === l.vk) : null;
+      return p ? { i, p, v, qty: l.qty, price: v ? v.price : p.minPrice, max: lineMax(l) } : null;
+    }).filter(Boolean);
+  }
+
+  function cartMessage(lines, ref) {
+    let total = 0, unpriced = false;
+    const rows = lines.map((l, n) => {
+      const d = variantText(l.v);
+      if (l.price) total += l.price * l.qty; else unpriced = true;
+      return (n + 1) + ". *" + l.p.name + "*" + (d ? " (" + d + ")" : "") + " x" + l.qty + " - " + (l.price ? "Rp" + rp(l.price * l.qty) : "tanya harga");
+    });
+    return "Halo " + STORE_NAME + ", saya " + (ref ? "sudah kirim pesanan *" + ref.no + "* atas nama " + ref.name + ":" : "mau pesan:") + "\n" + rows.join("\n") + "\n\nTotal: Rp" + rp(total) + (unpriced ? " (belum termasuk item tanya harga)" : "") + "\nApakah semuanya masih tersedia?";
+  }
+
+  const doneHtml = (ok, title, text, no) =>
+    '<div class="done"><div class="tick' + (ok ? "" : " bad") + '">' + (ok ? svg('<path d="m5 12 5 5 9-11"/>', 30) : svg('<path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/>', 30)) + "</div><h3>" + esc(title) + "</h3>" +
+    (no ? '<div class="no">' + esc(no) + "</div>" : "") + "<p>" + text + "</p></div>";
+
+  function renderDone(kind) {
+    const d = state.done;
+    const label = kind === "order" ? "pesanan" : "pengajuan";
+    const title = d.ok ? (kind === "order" ? "Pesanan terkirim" : "Pengajuan terkirim") : (kind === "order" ? "Pesanan belum tersimpan" : "Pengajuan belum tersimpan");
+    const text = d.ok
+      ? "Toko akan menghubungi kamu lewat WhatsApp di <b>" + esc(d.phone) + "</b>. Mau lebih cepat? Chat toko sekarang."
+      : "Koneksi sedang bermasalah. Kirim " + label + " lewat WhatsApp supaya tetap sampai ke toko.";
+    $("#panelTitle").textContent = kind === "order" ? "Keranjang" : "Tukar Tambah";
+    const foot = (d.href ? '<a class="btn btn-wa" href="' + esc(d.href) + '" target="_blank" rel="noopener">' + ICON_WA + (d.ok ? "Chat toko di WhatsApp" : "Kirim lewat WhatsApp") + "</a>" : '<p class="fine">Nomor WhatsApp toko belum diatur.</p>') +
+      '<button class="btn btn-line" type="button" data-act="' + (d.ok ? "close" : "back") + '">' + (d.ok ? "Selesai" : "Kembali") + "</button>";
+    return [doneHtml(d.ok, title, text, d.no), foot];
+  }
+
+  function renderCart() {
+    $("#panelTitle").textContent = "Keranjang";
+    const body = $("#panelBody"), foot = $("#panelFoot");
+    const put = (b, f) => {
+      if (state.panelSig === b + "||" + f) return;
+      state.panelSig = b + "||" + f;
+      // jaga fokus dan posisi kursor kalau panel digambar ulang saat pembeli sedang mengetik
+      const ae = document.activeElement;
+      const key = ae && ae.name && body.contains(ae) ? ae.name : "";
+      const pos = key && ae.selectionStart != null ? ae.selectionStart : null;
+      body.innerHTML = b; foot.innerHTML = f;
+      if (key) {
+        const n = body.querySelector('[name="' + key + '"]');
+        if (n) { n.focus({ preventScroll: true }); if (pos != null) { try { n.setSelectionRange(pos, pos); } catch (e) { /* tipe input tanpa selection */ } } }
+      }
+    };
+    if (state.done && state.done.kind === "order") { const [b, f] = renderDone("order"); put(b, f); return; }
+    if (state.status !== "ready") { put('<p class="fine" style="padding:24px 0">Memuat keranjang...</p>', ""); return; }
+    const lines = cartLines();
+    if (!lines.length) {
+      put(stateHtml("Keranjang masih kosong", "Tambahkan produk dengan tombol + di kartu produk.", '<button class="btn btn-line" type="button" data-act="close">Lihat produk</button>'), "");
+      return;
+    }
+    const itemsHtml = lines.map((l) => {
+      const img = l.p.image ? '<img src="' + esc(l.p.image) + '" alt="" data-fb="' + esc(l.p.brand || l.p.name.slice(0, 6)) + '">' : '<div class="mono" aria-hidden="true">' + esc(l.p.brand || l.p.name.slice(0, 6)) + "</div>";
+      const d = variantText(l.v);
+      return (
+        '<div class="cl"><div class="cl-img">' + img + "</div>" +
+          '<div><div class="cl-name">' + esc(l.p.name) + "</div>" + (d ? '<div class="cl-sub">' + esc(d) + "</div>" : "") +
+            '<div class="cl-price">' + (l.price ? "Rp" + rp(l.price) : '<span class="ask">Tanya harga</span>') + "</div></div>" +
+          '<div class="cl-side"><div class="qty" role="group" aria-label="Jumlah ' + esc(l.p.name) + '">' +
+            '<button type="button" data-act="dec" data-i="' + l.i + '" aria-label="Kurangi">' + ICON_MINUS + "</button><span>" + l.qty + "</span>" +
+            '<button type="button" data-act="inc" data-i="' + l.i + '" aria-label="Tambah"' + (l.qty >= l.max ? " disabled" : "") + ">" + ICON_PLUS_S + "</button></div>" +
+            '<button class="rm" type="button" data-act="rm" data-i="' + l.i + '">Hapus</button></div></div>'
+      );
+    }).join("");
+    const b = state.buyer;
+    const formHtml =
+      '<form class="form" id="checkoutForm" novalidate style="padding-top:18px">' +
+        '<div class="h2" style="margin:0">Data pembeli</div>' +
+        '<label class="field">Nama<input name="buyerName" type="text" autocomplete="name" maxlength="80" placeholder="Nama kamu" value="' + esc(b.name) + '"></label>' +
+        '<label class="field">No. WhatsApp<input name="buyerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxx" value="' + esc(b.phone) + '"></label>' +
+        '<label class="field">Catatan (opsional)<textarea name="buyerNote" maxlength="300" placeholder="Contoh: ambil di toko hari ini">' + esc(b.note) + "</textarea></label>" +
+        '<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<p class="err" id="checkoutErr" role="alert"></p>' +
+      "</form>";
+    const total = lines.reduce((n, l) => n + (l.price || 0) * l.qty, 0);
+    const href = waHref(cartMessage(lines));
+    const footHtml =
+      '<div class="total"><span>Total</span><strong>Rp' + rp(total) + "</strong></div>" +
+      '<button class="btn btn-accent" type="submit" form="checkoutForm" id="checkoutSend">Kirim pesanan</button>' +
+      (href
+        ? '<a class="btn btn-line" id="cartWa" href="' + esc(href) + '" target="_blank" rel="noopener">' + ICON_WA + "Chat lewat WhatsApp saja</a>"
+        : '<p class="fine">Nomor WhatsApp toko belum diatur, jadi tombol chat belum tersedia.</p>') +
+      '';
+    const tail = '<p class="fine" style="margin-top:4px">Pesanan masuk ke toko dan dikonfirmasi lewat WhatsApp. Pembayaran dilakukan setelah stok dikonfirmasi.</p><div style="margin-top:6px"><button class="linkbtn" type="button" data-act="clear">Kosongkan keranjang</button></div>';
+    put(itemsHtml + formHtml + tail, footHtml);
+  }
+
+  async function submitOrder() {
+    if (state.sending) return;
+    const lines = cartLines();
+    const f = $("#checkoutForm");
+    if (!lines.length || !f) return;
+    if (f.elements.website.value) return; // kolom jebakan untuk bot
+    const err = $("#checkoutErr");
+    const name = state.buyer.name.trim();
+    const phone = state.buyer.phone.replace(/[^0-9+]/g, "");
+    if (name.length < 2) { err.textContent = "Isi nama kamu dulu."; f.elements.buyerName.focus(); return; }
+    if (phone.replace(/\D/g, "").length < 9) { err.textContent = "Isi nomor WhatsApp yang bisa dihubungi."; f.elements.buyerPhone.focus(); return; }
+    err.textContent = "";
+    state.sending = true;
+    const btn = $("#checkoutSend");
+    if (btn) { btn.disabled = true; btn.textContent = "Mengirim..."; }
+    const no = genNo("ON");
+    const total = lines.reduce((n, l) => n + (l.price || 0) * l.qty, 0);
+    const items = lines.map((l) => ({ productId: l.p.id, name: l.p.name, variant: variantText(l.v), qty: l.qty, price: l.price || 0 }));
+    saveBuyer();
+    try {
+      await postRow("online_orders", { order_no: no, customer_name: name, customer_phone: phone, note: state.buyer.note.trim() || null, items, total });
+      state.done = { kind: "order", ok: true, no, name, phone, href: waHref(cartMessage(lines, { no, name })) };
+      state.cart = []; saveCart(); state.buyer.note = ""; renderTop();
+    } catch (e) {
+      console.error(e);
+      state.done = { kind: "order", ok: false, no: "", name, phone, href: waHref(cartMessage(lines)) };
+    }
+    state.sending = false;
+    if (state.ov === "cart") renderCart();
+  }
+
+  /* ---------- Trade-in ---------- */
+  function renderTrade() {
+    $("#panelTitle").textContent = "Tukar Tambah";
+    if (state.done && state.done.kind === "trade") { const [b, f] = renderDone("trade"); $("#panelBody").innerHTML = b; $("#panelFoot").innerHTML = f; return; }
+    const phones = ofType("phone").slice().sort((a, b) => a.name.localeCompare(b.name, "id"));
+    $("#panelBody").innerHTML =
+      '<form class="form" id="tradeForm" novalidate>' +
+        '<p class="fine">Isi data HP lama kamu, lalu kirim ke toko. Taksiran harga dikonfirmasi lewat WhatsApp setelah kondisi HP dicek.</p>' +
+        '<label class="field">HP lama kamu<input name="old" type="text" autocomplete="off" placeholder="Contoh: Samsung A52 128GB" maxlength="120"></label>' +
+        '<label class="field">Kondisi<select name="cond"><option>Mulus</option><option>Normal, ada lecet halus</option><option>Ada kerusakan</option></select></label>' +
+        '<label class="field">Kelengkapan<select name="comp"><option>Fullset (dus dan charger)</option><option>Unit saja</option></select></label>' +
+        '<label class="field">Mau tukar ke<select name="target"><option value="">Belum ditentukan</option>' +
+          phones.map((p) => '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.minPrice ? " - Rp" + rp(p.minPrice) : "") + "</option>").join("") + "</select></label>" +
+        '<label class="field">Catatan (opsional)<textarea name="note" maxlength="300" placeholder="Contoh: baterai 85%, ada garansi"></textarea></label>' +
+        '<label class="field">Nama<input name="buyerName" type="text" autocomplete="name" maxlength="80" placeholder="Nama kamu" value="' + esc(state.buyer.name) + '"></label>' +
+        '<label class="field">No. WhatsApp<input name="buyerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxx" value="' + esc(state.buyer.phone) + '"></label>' +
+        '<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<p class="err" id="tradeErr" role="alert"></p>' +
+      "</form>";
+    $("#panelFoot").innerHTML = '<button class="btn btn-accent" type="submit" form="tradeForm" id="tradeSend">Kirim pengajuan</button>' + (waNumber() ? "" : '<p class="fine">Nomor WhatsApp toko belum diatur, jadi tombol chat setelah kirim belum tersedia.</p>');
+  }
+
+  async function submitTrade() {
+    if (state.sending) return;
+    const f = $("#tradeForm");
+    if (!f || f.elements.website.value) return;
+    const old = f.elements.old.value.trim();
+    const name = f.elements.buyerName.value.trim();
+    const phone = f.elements.buyerPhone.value.replace(/[^0-9+]/g, "");
+    const err = $("#tradeErr");
+    if (!old) { err.textContent = "Isi dulu HP lama kamu."; f.elements.old.focus(); return; }
+    if (name.length < 2) { err.textContent = "Isi nama kamu dulu."; f.elements.buyerName.focus(); return; }
+    if (phone.replace(/\D/g, "").length < 9) { err.textContent = "Isi nomor WhatsApp yang bisa dihubungi."; f.elements.buyerPhone.focus(); return; }
+    err.textContent = "";
+    state.buyer.name = name; state.buyer.phone = phone; saveBuyer();
+    const t = byId(f.elements.target.value);
+    const note = f.elements.note.value.trim();
+    const no = genNo("TT");
+    let msg = "Halo " + STORE_NAME + ", saya mau tukar tambah (No. " + no + ", a.n. " + name + ").\nHP lama: " + old + "\nKondisi: " + f.elements.cond.value + "\nKelengkapan: " + f.elements.comp.value;
+    if (t) msg += "\nMau tukar ke: " + t.name + (t.minPrice ? " (Rp" + rp(t.minPrice) + ")" : "") + "\n" + productUrl(t);
+    if (note) msg += "\nCatatan: " + note;
+    msg += "\nMohon taksirannya, terima kasih.";
+    state.sending = true;
+    const btn = $("#tradeSend");
+    if (btn) { btn.disabled = true; btn.textContent = "Mengirim..."; }
+    try {
+      await postRow("trade_in_requests", {
+        request_no: no, customer_name: name, customer_phone: phone, old_phone: old,
+        condition: f.elements.cond.value, completeness: f.elements.comp.value,
+        target_product_id: t ? t.id : null, target_name: t ? t.name : null, note: note || null,
+      });
+      state.done = { kind: "trade", ok: true, no, name, phone, href: waHref(msg) };
+    } catch (e) {
+      console.error(e);
+      state.done = { kind: "trade", ok: false, no: "", name, phone, href: waHref(msg.replace(" (No. " + no + ", a.n. " + name + ")", " (a.n. " + name + ")")) };
+    }
+    state.sending = false;
+    if (state.ov === "trade") renderTrade();
+  }
+
+  /* ---------- Overlays (hash: #p=ID, #keranjang, #tukar-tambah) ---------- */
+  function parseHash() {
+    const m = location.hash.match(/^#p=(.+)$/);
+    if (m) { try { return { t: "p", id: decodeURIComponent(m[1]) }; } catch (e) { return null; } }
+    if (location.hash === "#keranjang") return { t: "cart" };
+    if (location.hash === "#tukar-tambah") return { t: "trade" };
+    return null;
+  }
+
+  const lockScroll = (on) => { document.documentElement.style.overflow = on ? "hidden" : ""; };
+  const openEl = () => (state.ov === "sheet" ? $("#sheet") : state.ov ? $("#panel") : null);
+
+  function showOverlay(kind, focusSel) {
+    if (state.ov !== kind && !state.lastFocus) {
+      state.lastFocus = document.activeElement;
+      state.lastFocusHref = state.lastFocus && state.lastFocus.getAttribute ? (state.lastFocus.getAttribute("href") || "") : "";
+    }
+    state.ov = kind;
+    $("#toast").classList.remove("show");
+    const el = openEl();
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    $("#scrim").classList.add("open");
+    lockScroll(true);
+    setTimeout(() => { const f = $(focusSel); if (f) f.focus(); }, 30);
+  }
+
+  function closeOverlayUI(skipFocus) {
+    if (!state.ov) return;
+    const el = openEl();
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    $("#scrim").classList.remove("open");
+    lockScroll(false);
+    state.ov = null;
+    state.openId = null;
+    state.pushed = false;
+    state.done = null;
+    state.sending = false;
+    let f = state.lastFocus;
+    const href = state.lastFocusHref;
+    state.lastFocus = null; state.lastFocusHref = "";
+    if (f && !document.contains(f) && href) f = document.querySelector('#content a[href="' + href + '"]');
+    if (!skipFocus && f && document.contains(f) && f.focus) f.focus({ preventScroll: true });
+  }
+
+  function openSheet(p) {
+    if (state.openId !== p.id) { state.openId = p.id; state.variantKey = p.variants[0] ? p.variants[0].key : null; }
+    state.sheetSig = "";
+    renderSheet();
+    $("#sheetGrid").scrollTop = 0;
+    showOverlay("sheet", "#sheetClose");
+  }
+  function openPanel(kind) {
+    state.panelSig = "";
+    if (kind === "cart") renderCart(); else renderTrade();
+    $("#panelBody").scrollTop = 0;
+    showOverlay(kind, "#panelClose");
+  }
+
+  function go(hash) {
+    if (location.hash === hash) { syncOverlay(false); return; }
+    if (state.ov) { history.replaceState(null, "", hash); syncOverlay(false); return; }
+    state.pushed = true;
+    location.hash = hash;
+  }
+
+  function requestClose() {
+    if (!state.ov) return;
+    if (state.pushed) { state.pushed = false; history.back(); return; }
+    history.replaceState(null, "", location.pathname + location.search);
+    closeOverlayUI();
+  }
+
+  function syncOverlay(afterLoad) {
+    const h = parseHash();
+    if (!h) { closeOverlayUI(); return; }
+    if (h.t === "p") {
+      if (state.status !== "ready") return;
+      const p = byId(h.id);
+      if (p) {
+        if (state.ov === "sheet" && state.openId === p.id) return;
+        if (state.ov && state.ov !== "sheet") closeOverlayUI(true);
+        openSheet(p);
+        return;
+      }
+      if (afterLoad) toast("Produk ini sudah tidak tersedia.");
+      history.replaceState(null, "", location.pathname + location.search);
+      closeOverlayUI();
+      return;
+    }
+    if (state.ov && state.ov !== h.t) closeOverlayUI(true);
+    if (state.ov !== h.t) openPanel(h.t);
+  }
+
+  /* ---------- Events ---------- */
+  function resetView() { state.filter = ""; }
+  $("#searchInput").addEventListener("input", (e) => { state.query = e.target.value; renderGrid(); });
+  $("#clearSearch").addEventListener("click", () => { state.query = ""; $("#searchInput").value = ""; renderGrid(); $("#searchInput").focus(); });
+  $("#sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  document.querySelector(".seg").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-folder]");
+    if (!b || b.dataset.folder === state.folder) return;
+    state.folder = b.dataset.folder; resetView(); renderControls(); renderBrands(); renderGrid();
+  });
+  $("#brandRow").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-brand]");
+    if (!b) return;
+    state.filter = b.dataset.brand; renderBrands(); renderGrid();
+  });
+  $("#content").addEventListener("click", (e) => {
+    if (e.target.closest("#retry")) { load(false); return; }
+    const sw = e.target.closest("button[data-switch]");
+    if (sw) { state.folder = sw.dataset.switch; resetView(); renderControls(); renderBrands(); renderGrid(); return; }
+    if (e.target.closest("#resetFilters")) { state.query = ""; resetView(); $("#searchInput").value = ""; renderControls(); renderBrands(); renderGrid(); return; }
+    const add = e.target.closest("button[data-add]");
+    if (add) {
+      const p = byId(add.dataset.add);
+      if (!p) return;
+      if (p.type === "accessory" || p.variants.length <= 1) addToCart(p, p.variants[0] ? p.variants[0].key : "");
+      else { toast("Pilih varian dulu"); state.pushed = true; location.hash = "#p=" + encodeURIComponent(p.id); }
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest('a[href^="#p="]')) state.pushed = true;
+    const g = e.target.closest("[data-go]");
+    if (g) go(g.dataset.go);
+  });
+  $("#cartBtn").addEventListener("click", () => go("#keranjang"));
+  $("#tradeBtn").addEventListener("click", () => go("#tukar-tambah"));
+  $("#sheetStub").addEventListener("click", (e) => {
+    if (e.target.closest("#shareBtn")) shareProduct();
+    if (e.target.closest("#addBtn")) {
+      const p = byId(state.openId);
+      if (p) addToCart(p, p.type === "phone" ? (selectedVariant(p) || {}).key || "" : "");
+    }
+  });
+  $("#panelBody").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    const line = state.cart[i];
+    if (b.dataset.act === "close") { requestClose(); return; }
+    if (b.dataset.act === "clear") { state.cart = []; saveCart(); renderTop(); renderCart(); return; }
+    if (b.dataset.act === "inc" && line && line.qty < lineMax(line)) line.qty += 1;
+    if (b.dataset.act === "dec" && line) { line.qty -= 1; if (line.qty <= 0) state.cart.splice(i, 1); }
+    if (b.dataset.act === "rm" && line) state.cart.splice(i, 1);
+    saveCart(); renderTop(); renderCart();
+  });
+  $("#panelFoot").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    if (b.dataset.act === "clear") { state.cart = []; saveCart(); renderTop(); renderCart(); }
+    if (b.dataset.act === "close") requestClose();
+    if (b.dataset.act === "back") { state.done = null; if (state.ov === "trade") renderTrade(); else renderCart(); }
+  });
+  document.addEventListener("submit", (e) => {
+    if (e.target.id === "tradeForm") { e.preventDefault(); submitTrade(); }
+    if (e.target.id === "checkoutForm") { e.preventDefault(); submitOrder(); }
+  });
+  $("#panelBody").addEventListener("input", (e) => {
+    const n = e.target && e.target.name;
+    if (!n || !e.target.closest("#checkoutForm")) return;
+    if (n === "buyerName") state.buyer.name = e.target.value;
+    else if (n === "buyerPhone") state.buyer.phone = e.target.value;
+    else if (n === "buyerNote") state.buyer.note = e.target.value;
+  });
+  $("#sheetClose").addEventListener("click", requestClose);
+  $("#panelClose").addEventListener("click", requestClose);
+  $("#scrim").addEventListener("click", requestClose);
+  window.addEventListener("hashchange", () => syncOverlay(false));
+
+  $("#heroPrev").addEventListener("click", () => heroGo(hero.idx - 1));
+  $("#heroNext").addEventListener("click", () => heroGo(hero.idx + 1));
+  $("#heroDots").addEventListener("click", (e) => { const d = e.target.closest("button[data-slide]"); if (d) heroGo(Number(d.dataset.slide)); });
+  let heroTick = 0;
+  $("#heroTrack").addEventListener("scroll", () => {
+    if (heroTick) return;
+    heroTick = requestAnimationFrame(() => { heroTick = 0; onHeroScroll(); });
+  }, { passive: true });
+  window.addEventListener("resize", () => { const t = $("#heroTrack"); t.scrollTo({ left: hero.idx * t.clientWidth, behavior: "instant" }); });
+  const heroBox = $("#hero");
+  heroBox.addEventListener("mouseenter", () => { hero.paused = true; });
+  heroBox.addEventListener("mouseleave", () => { hero.paused = false; });
+  heroBox.addEventListener("focusin", () => { hero.paused = true; });
+  heroBox.addEventListener("focusout", () => { hero.paused = false; });
+  ["pointerdown", "keydown"].forEach((ev) => heroBox.addEventListener(ev, () => { hero.stopped = true; }));
+  setInterval(() => {
+    if (hero.stopped || hero.paused || hero.n < 2 || document.hidden || reduceMotion() || state.ov || state.query.trim()) return;
+    heroGo(hero.idx + 1);
+  }, HERO_MS);
+
+  document.addEventListener("keydown", (e) => {
+    const dlg = openEl();
+    if (!dlg) return;
+    if (e.key === "Escape") { e.preventDefault(); requestClose(); return; }
+    if (e.key !== "Tab") return;
+    const nodes = [...dlg.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea')].filter((n) => n.offsetParent !== null || n === document.activeElement);
+    if (!nodes.length) return;
+    const first = nodes[0], last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // Gambar yang gagal dimuat: foto produk/ikon diganti plakat teks, gambar slide dibuang
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.classList.contains("slide-bg")) { img.remove(); return; }
+    if (img.dataset.fb == null) return;
+    const mono = document.createElement("div");
+    mono.className = "mono";
+    mono.setAttribute("aria-hidden", "true");
+    mono.textContent = img.dataset.fb;
+    img.replaceWith(mono);
+  }, true);
+
+  setInterval(() => { if (!document.hidden) load(true); }, REFRESH_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - state.updatedAt > 30000) load(true); });
+
+  renderAll();
+  load(false);
+</script>
+</body>
+</html>

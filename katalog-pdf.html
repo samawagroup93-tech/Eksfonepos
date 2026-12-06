@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F4F1FC" />
+<title>Katalog PDF - Eksfone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1FC; --surface: #FFFFFF; --surface2: #F6F3FD; --border: #E8E2F9;
+    --text: #1E1B2E; --muted: #6F6A8A; --accent: #7C4DFF; --accent-ink: #5B34D6;
+    --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --foot-left: "Eksfone";
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 0.875rem/1.45 var(--font-ui); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Toolbar (hanya di layar) ---------- */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(244, 241, 252, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar-in { max-width: 840px; margin: 0 auto; padding: 12px 16px; display: grid; gap: 10px; }
+  .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--muted); font-weight: 600; font-size: 0.875rem; }
+  .back:hover { color: var(--accent-ink); }
+  .bar h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+  .opts { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  .seg { display: inline-flex; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.8125rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .chk { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .go { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9375rem; cursor: pointer; }
+  .btn:hover { background: #6D3DF2; }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn.ghost { background: #fff; color: var(--text); border-color: var(--border); font-weight: 600; }
+  .btn.ghost:hover { border-color: var(--accent); background: #fff; }
+  .hint { color: var(--muted); font-size: 0.75rem; flex: 1 1 220px; }
+  .count { color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+
+  /* ---------- Lembar kertas ---------- */
+  .stage { padding: 20px 12px 56px; }
+  .sheet { width: 794px; max-width: 100%; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 10px 40px rgba(91, 52, 214, 0.1); padding: 36px 40px 40px; min-height: 480px; }
+
+  .cover { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 3px solid var(--accent); }
+  .cover-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .logo { width: 56px; height: 56px; flex: none; border-radius: 16px; background: var(--surface2); border: 1px solid var(--border); display: grid; place-items: center; }
+  .logo img { width: 32px; height: 32px; object-fit: contain; }
+  .cover h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.875rem; letter-spacing: -0.035em; line-height: 1.1; }
+  .cover p { margin: 4px 0 0; color: var(--muted); font-size: 0.8125rem; }
+  .cover-r { text-align: right; font-size: 0.75rem; color: var(--muted); line-height: 1.5; max-width: 250px; overflow-wrap: anywhere; }
+  .cover-r strong { display: block; color: var(--text); font-size: 0.8125rem; }
+
+  .brand { margin-top: 22px; }
+  .brand-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; break-after: avoid; }
+  .brand-head::after { content: ""; flex: 1; order: 2; height: 1px; background: var(--border); }
+  .brand-ico { width: 28px; height: 28px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: none; }
+  .brand-ico img { width: 20px; height: 20px; object-fit: contain; }
+  .brand-ico b { font-family: var(--font-display); font-size: 0.75rem; color: var(--accent-ink); }
+  .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .brand-n { order: 3; color: var(--muted); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .grid.noimg { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .grid.noimg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: #fff; break-inside: avoid; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .pic { aspect-ratio: 5 / 4; border-radius: 8px; background: var(--surface2); display: grid; place-items: center; overflow: hidden; color: #B9AEE0; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .name { font-weight: 700; font-size: 0.8125rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .cat { color: var(--muted); font-size: 0.6875rem; margin-top: -4px; }
+  .price { font-family: var(--font-mono); font-weight: 700; font-size: 0.8125rem; color: var(--accent-ink); }
+  .vars { margin: 0; padding: 6px 0 0; list-style: none; border-top: 1px dashed #D9D0F2; display: grid; gap: 3px; }
+  .vars li { display: flex; justify-content: space-between; gap: 8px; font-size: 0.6875rem; line-height: 1.3; }
+  .vars li span:first-child { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+  .vars li span:last-child { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+  .vars .more { color: var(--muted); font-size: 0.6875rem; }
+
+  .end { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; break-inside: avoid; }
+
+  .state { padding: 56px 8px; text-align: center; }
+  .state h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; }
+  .state p { margin: 0 0 16px; color: var(--muted); }
+  .sk { background: linear-gradient(90deg, #ECE9F5 25%, #F6F4FB 37%, #ECE9F5 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 8px; height: 16px; margin: 14px 0; }
+  @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+  /* ---------- Cetak: hanya lembarnya, 3 kolom tetap ---------- */
+  @page {
+    size: A4;
+    margin: 12mm 12mm 16mm;
+    @bottom-left { content: var(--foot-left); font: 500 8pt 'Inter', sans-serif; color: #6F6A8A; }
+    @bottom-right { content: "Halaman " counter(page) " dari " counter(pages); font: 500 8pt 'Inter', sans-serif; color: #6F6A8A; }
+  }
+  @media print {
+    body { background: #fff; }
+    .bar { display: none; }
+    .stage { padding: 0; }
+    .sheet { width: auto; max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid.noimg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-top">
+      <a class="back" href="/">&larr; Kembali ke katalog</a>
+      <h1>Katalog PDF</h1>
+    </div>
+    <div class="opts">
+      <div class="seg" role="group" aria-label="Isi katalog">
+        <button type="button" data-f="phone" aria-pressed="true">Handphone</button>
+        <button type="button" data-f="accessory" aria-pressed="false">Aksesoris</button>
+        <button type="button" data-f="all" aria-pressed="false">Semua</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="optPrice" checked> Harga</label>
+      <label class="chk"><input type="checkbox" id="optImg" checked> Foto</label>
+      <label class="chk"><input type="checkbox" id="optVar" checked> Detail varian</label>
+    </div>
+    <div class="go">
+      <button class="btn" type="button" id="printBtn" disabled>Cetak atau simpan PDF</button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <span class="hint">Di jendela cetak pilih &quot;Simpan sebagai PDF&quot;, lalu kirim file-nya ke pelanggan.</span>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <article class="sheet" id="doc" aria-live="polite">
+    <div class="sk" style="width:55%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:70%"></div>
+  </article>
+</main>
+
+<script>
+  const SUPABASE_URL = "https://fmglqhraovgrqrmqvyka.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_-cHc-zvjw9kHqg6Es6Yduw_H3P_RRqT";
+  const LOGO = "data:image/png;base64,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";
+  const STORE = "Eksfone";
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rp = (n) => "Rp" + Math.round(Number(n) || 0).toLocaleString("id-ID");
+  const ICON_PHONE = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>';
+  const ICON_BOX = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>';
+
+  const params = new URLSearchParams(location.search);
+  const opts = {
+    f: ["phone", "accessory", "all"].includes(params.get("f")) ? params.get("f") : "phone",
+    price: params.get("price") !== "0",
+    img: params.get("img") !== "0",
+    vars: params.get("vars") !== "0",
+  };
+  const S = { products: [], icons: {}, settings: { phone: "", address: "" }, status: "loading" };
+
+  function normalize(row) {
+    const type = row.type === "accessory" ? "accessory" : "phone";
+    const units = Array.isArray(row.units) ? row.units : [];
+    const map = new Map();
+    if (type === "phone") {
+      units.forEach((u) => {
+        const price = Number(u.sellPrice) || 0;
+        const key = [u.color || "", u.condition || "", u.completeness || "", price].join("|");
+        const g = map.get(key) || { label: [u.color, u.condition, u.completeness].filter(Boolean).join(", "), price, count: 0 };
+        g.count += 1; map.set(key, g);
+      });
+    }
+    const variants = [...map.values()].sort((a, b) => (a.price || 1e15) - (b.price || 1e15));
+    const stock = type === "phone" ? units.length : Number(row.stock_qty) || 0;
+    let prices = variants.map((v) => v.price).filter((v) => v > 0);
+    if (!prices.length && Number(row.sell_price) > 0) prices = [Number(row.sell_price)];
+    return {
+      id: String(row.id), type, stock, variants,
+      name: row.name || "Produk", brand: String(row.brand || "").trim(), category: row.category || "",
+      image: /^https?:\/\//i.test(row.image_url || "") ? row.image_url : "",
+      min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0,
+    };
+  }
+
+  async function fetchJson(path) {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: { apikey: SUPABASE_KEY } });
+    if (!res.ok) throw new Error(path + " " + res.status);
+    return res.json();
+  }
+
+  async function load() {
+    S.status = "loading"; render();
+    const [prod, sett, ico] = await Promise.allSettled([
+      fetchJson("catalog_products?select=id,type,name,brand,category,sell_price,image_url,stock_qty,created_at,units&order=created_at.desc"),
+      fetchJson("settings?id=eq.1&select=phone,address"),
+      fetchJson("brand_icons?select=brand,image_url"),
+    ]);
+    if (prod.status !== "fulfilled" || !Array.isArray(prod.value)) { console.error(prod.reason); S.status = "error"; render(); return; }
+    S.products = prod.value.map(normalize).filter((p) => p.stock > 0);
+    if (sett.status === "fulfilled" && sett.value && sett.value[0]) S.settings = { phone: sett.value[0].phone || "", address: sett.value[0].address || "" };
+    if (ico.status === "fulfilled" && Array.isArray(ico.value)) ico.value.forEach((r) => { if (r && r.brand && /^https?:\/\//i.test(r.image_url || "")) S.icons[String(r.brand).toLowerCase()] = r.image_url; });
+    S.status = "ready"; render();
+  }
+
+  function visible() { return S.products.filter((p) => opts.f === "all" || p.type === opts.f); }
+  const SCOPE = { phone: "handphone", accessory: "aksesoris", all: "handphone dan aksesoris" };
+
+  function priceText(p) {
+    if (!p.min) return "Hubungi kami";
+    return p.min === p.max ? rp(p.min) : rp(p.min) + " - " + rp(p.max);
+  }
+
+  function cardHtml(p) {
+    const pic = opts.img ? '<div class="pic">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="eager" decoding="async">' : (p.type === "phone" ? ICON_PHONE : ICON_BOX)) + "</div>" : "";
+    let body = '<div class="name">' + esc(p.name) + "</div>";
+    if (p.type === "accessory" && p.category) body += '<div class="cat">' + esc(p.category) + "</div>";
+    if (opts.price) {
+      if (opts.vars && p.type === "phone" && p.variants.length) {
+        const shown = p.variants.slice(0, 5);
+        body += '<ul class="vars">' + shown.map((v) => "<li><span>" + esc(v.label || "Standar") + "</span><span>" + (v.price ? rp(v.price) : "Hubungi") + "</span></li>").join("") +
+          (p.variants.length > shown.length ? '<li class="more">+' + (p.variants.length - shown.length) + " varian lainnya</li>" : "") + "</ul>";
+      } else body += '<div class="price">' + esc(priceText(p)) + "</div>";
+    } else if (opts.vars && p.type === "phone" && p.variants.length) {
+      const labels = [...new Set(p.variants.map((v) => v.label).filter(Boolean))].slice(0, 5);
+      if (labels.length) body += '<ul class="vars">' + labels.map((l) => "<li><span>" + esc(l) + "</span></li>").join("") + "</ul>";
+    }
+    return '<div class="card">' + pic + body + "</div>";
+  }
+
+  function coverHtml() {
+    const d = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    const sub = (opts.price ? "Daftar harga " : "Daftar produk ") + SCOPE[opts.f] + " per " + d;
+    const contact = (S.settings.phone ? "<strong>WhatsApp " + esc(S.settings.phone) + "</strong>" : "") + (S.settings.address ? esc(S.settings.address) : "");
+    return '<div class="cover"><div class="cover-l"><div class="logo"><img src="' + LOGO + '" alt="" width="32" height="32"></div><div><h2>Katalog ' + STORE + "</h2><p>" + esc(sub) + '</p></div></div><div class="cover-r">' + contact + "</div></div>";
+  }
+
+  function render() {
+    const doc = $("#doc"), btn = $("#printBtn"), count = $("#count");
+    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === opts.f)));
+    if (S.status === "loading") { btn.disabled = true; count.textContent = ""; return; }
+    if (S.status === "error") {
+      btn.disabled = true; count.textContent = "";
+      doc.innerHTML = '<div class="state"><h3>Katalog belum bisa dimuat</h3><p>Periksa koneksi internet, lalu coba lagi.</p><button class="btn ghost" type="button" id="retry">Coba lagi</button></div>';
+      $("#retry").addEventListener("click", load); return;
+    }
+    const list = visible();
+    count.textContent = list.length + " produk";
+    btn.disabled = list.length === 0;
+    document.documentElement.style.setProperty("--foot-left", JSON.stringify(STORE + (S.settings.phone ? " - WhatsApp " + S.settings.phone : "")));
+    if (!list.length) {
+      doc.innerHTML = coverHtml() + '<div class="state"><h3>Belum ada produk tersedia</h3><p>Pilih kategori lain, atau tambahkan stok di POS.</p></div>';
+      return;
+    }
+    const groups = new Map();
+    list.forEach((p) => { const k = p.brand || "Lainnya"; (groups.get(k) || groups.set(k, []).get(k)).push(p); });
+    const names = [...groups.keys()].sort((a, b) => (a === "Lainnya") - (b === "Lainnya") || a.localeCompare(b, "id"));
+    const cmp = (a, b) => a.name.localeCompare(b.name, "id", { numeric: true });
+    doc.innerHTML = coverHtml() + names.map((n) => {
+      const items = groups.get(n).sort(cmp);
+      const ic = S.icons[n.toLowerCase()];
+      return '<section class="brand"><div class="brand-head"><span class="brand-ico">' + (ic ? '<img src="' + esc(ic) + '" alt="" loading="eager">' : "<b>" + esc(n.charAt(0).toUpperCase()) + "</b>") + '</span><span class="brand-name">' + esc(n) + '</span><span class="brand-n">' + items.length + ' produk</span></div><div class="grid' + (opts.img ? "" : " noimg") + '">' + items.map(cardHtml).join("") + "</div></section>";
+    }).join("") + '<p class="end">Harga dan ketersediaan dapat berubah sewaktu-waktu. Hubungi ' + STORE + (S.settings.phone ? " di WhatsApp " + esc(S.settings.phone) : "") + " untuk konfirmasi stok sebelum membeli.</p>";
+  }
+
+  function syncUrl() {
+    const q = new URLSearchParams();
+    if (opts.f !== "phone") q.set("f", opts.f);
+    if (!opts.price) q.set("price", "0");
+    if (!opts.img) q.set("img", "0");
+    if (!opts.vars) q.set("vars", "0");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  }
+
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { opts.f = b.dataset.f; syncUrl(); render(); }));
+  [["#optPrice", "price"], ["#optImg", "img"], ["#optVar", "vars"]].forEach(([sel, key]) => {
+    const el = $(sel); el.checked = opts[key];
+    el.addEventListener("change", () => { opts[key] = el.checked; syncUrl(); render(); });
+  });
+
+  const waitImg = (i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }));
+  $("#printBtn").addEventListener("click", async () => {
+    const btn = $("#printBtn"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Menyiapkan foto...";
+    await Promise.race([Promise.all([...document.querySelectorAll("#doc img")].map(waitImg)), new Promise((r) => setTimeout(r, 8000))]);
+    btn.textContent = label; btn.disabled = false;
+    window.print();
+  });
+
+  load();
+</script>
+</body>
+</html>
