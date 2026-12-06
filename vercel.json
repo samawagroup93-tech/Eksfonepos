@@ -1,7 +1,0 @@
-{
-  "routes": [
-    { "src": "^/$", "dest": "/katalog.html" },
-    { "src": "^/kasir/?$", "dest": "/index.html" },
-    { "handle": "filesystem" }
-  ]
-}
